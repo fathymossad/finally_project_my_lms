@@ -1,0 +1,1 @@
+import{t as e}from"./client-DlOXJKxc.js";function t(){return e.get(`/method/dv_academy.api.session.get_session_info`)}function n(){return e.get(`/method/dv_academy.api.profile.get_profile`)}function r(t,n){return e.post(`/method/dv_academy.api.profile.update_profile`,{mobile:t,city:n})}export{t as n,r,n as t};
