@@ -1,0 +1,149 @@
+/* DV Academy: global styles (replaces the Vite starter style.css) */
+
+:root {
+  /* Data Value design tokens */
+  --dv-blue: #0033fa;
+  --dv-blue-2: #0052fa;
+  --dv-cyan: #009eff;
+  --dv-ink: #24282b;
+  --dv-muted: #5b6678; /* 5.9:1 on white */
+  --dv-line: #e8edf5;
+  --dv-soft: #f5f8fd;
+  --dv-bg: #ffffff;
+  --dv-danger: #a32b1d;
+  --dv-success: #14804f;
+
+  --sans: "Poppins", system-ui, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--dv-ink);
+  background: var(--dv-bg);
+  color-scheme: light; /* pages are designed light only */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* sticky navbar: #anchors don't hide under it */
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden; /* no horizontal page scroll at 360px */
+}
+
+#app {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--dv-blue);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--dv-soft);
+}
+
+/* ---------- shared utilities ---------- */
+.container {
+  width: min(1150px, 90%);
+  margin-inline: auto;
+}
+
+.visually-hidden,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* keyboard focus everywhere (Lighthouse a11y) */
+:focus-visible {
+  outline: 3px solid var(--dv-cyan);
+  outline-offset: 3px;
+}
+
+/* lesson content written in Arabic renders correctly */
+.lesson-content {
+  unicode-bidi: plaintext;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

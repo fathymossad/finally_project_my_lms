@@ -3,5 +3,12 @@
 *.egg-info
 *.swp
 tags
-node_modules
-__pycache__
+
+node_modules/
+__pycache__/
+*.log
+
+academy_backup/
+
+# Generated frontend build
+dv_academy/public/academy/
